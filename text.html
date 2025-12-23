@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>言語と文化</title>
+<link rel="stylesheet" href="text-style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+    <h1>Web制作用オンラインテキスト</h1>
+  </div>
+</header>
+
+<main class="container">
+<section id="はじめに" class="level2">
+<h2>1. はじめに</h2>
+<p>近年、教育現場における ICT
+活用は急速に進展し、授業で得た学習成果をデジタルコンテンツとして公開・共有する取り組みが一般化しつつあります。本校の「言語と文化」では、小説を題材に舞台となる場所を調査し、考察した内容を他者に向けて発信する力が重視されています。</p>
+<p>しかし、アウトプットの多くは依然として紙媒体や PDF
+にとどまり、表現の自由度や利便性に課題がありました。そこで、本研究では
+Markdown で記述した内容を Pandoc を用いて Web
+ページとして生成できるテンプレートを開発し、学生が簡単に Web
+教材を制作できる環境を整えることを目的としています。</p>
+<p>このオンラインテキストは、
+国語教諭からの依頼に基づき、本研究で開発した Web
+制作方法を学生が使えるようにまとめた教材です。</p>
+</section>
+<section id="この教材でできること学習目標" class="level2">
+<h2>2. この教材でできること（学習目標）</h2>
+<p>この教材を読みながら作業を進めることで、次のことができるようになります．</p>
+<ul>
+<li><p>Markdown の基本的な書き方が理解できる</p></li>
+<li><p>Pandoc を使って Markdown → HTML に変換できる</p></li>
+<li><p>提供されているテンプレート（template.html /
+styles.css）を使い、デザインされた Web ページを生成できる</p></li>
+<li><p>画像や Google Map を Web ページに簡単に挿入できる</p></li>
+<li><p>調査内容や考察を Web で発信するための基礎が身につく</p></li>
+</ul>
+</section>
+<section id="必要なファイルと準備環境構築" class="level2">
+<h2>3. 必要なファイルと準備（環境構築）</h2>
+<section id="github-から教材ファイルをダウンロードする" class="level3">
+<h3>3.1 GitHub から教材ファイルをダウンロードする</h3>
+<ol type="1">
+<li><p>次のボタンをクリックして ZIP ファイルをダウンロードする．</p>
+<p><a href="sample.zip">📦
+Webガイドブック一式をダウンロード</a></p></li>
+<li><p>ダウンロードした ZIP を解凍し、任意のフォルダに展開する．
+例：デスクトップ上に <code>web-guidebook-main</code>
+というフォルダが作成される．</p></li>
+</ol>
+</section>
+<section id="pandoc-のインストール" class="level3">
+<h3>3.2 Pandoc のインストール</h3>
+<p>Windowsを使用する場合はインストールをしなくて大丈夫です．</p>
+<p>macOSを使用している場合は，下記のボタンをクリックしてください．（自動でダウンロードされます．）</p>
+<ol type="1">
+<li><p><a
+href="https://github.com/jgm/pandoc/releases/latest/download/pandoc-3.8.3-arm64-macOS.pkg">Pandocダウンロードリンク</a></p></li>
+<li><p>ダウンロードされたファイルを選択し，手順に従ってPamdocをインストールしてください．</p></li>
+</ol>
+</section>
+</section>
+<section id="作成上の注意" class="level2">
+<h2>4. 作成上の注意</h2>
+<p>主に触れるファイルは</p>
+<ul>
+<li><p>page1.md</p></li>
+<li><p>page2-4.md</p></li>
+</ul>
+<p>この二つになります．</p>
+<p>なるべく指示がないファイルは触らないようにしてください．また，誤って変更してしまいわからなくなった場合や，誤って削除してしまった場合は，もう一度ダウンロードしてください．</p>
+<p>また，Markdown（.md）ファイルはメモ帳やVScodeなどで開いてそこで作業，編集を行なってください．</p>
+<p>文章内で画像を挿入することができます．挿入したい画像はimagesフォルダーに入れるようにしてください．（後ほど詳しく説明します）</p>
+</section>
+<section id="作成手順" class="level2">
+<h2>5. 作成手順</h2>
+<p>大まかな作成手順は</p>
+<ul>
+<li><p>マークダウンに表示したい内容を記述する．</p></li>
+<li><p>Pandoc（コマンド）を使用しHtmlを生成する．</p></li>
+</ul>
+<p>これだけです．コマンドを使用してHtmlファイルは上書きもできるので何度でも書き直しができます．</p>
+</section>
+<section id="page1の作成" class="level2">
+<h2>6. page1の作成</h2>
+<p>page1のファイルでは，表紙/使用テキスト/著者の紹介の３つの項目を記述します．ここでは授業での指定があるので，決まった項目のみ変更・記述してもらいます．</p>
+<p><img src="images/text-image1.png" /></p>
+<p>※VScodeでの画像のため見た目が異なる場合がありますが内容は変わりません．</p>
+<section id="タイトルの変更" class="level3">
+<h3>6.1 タイトルの変更</h3>
+<p>hero_line1,2,3は表紙となる場所のタイトルを書く場所になります．1,2,3と分けているのは，長いタイトルの場合にラインを分けてかけるようにするためです．１だけに書いても，２・３に書くだけでも問題ありません．自分の思う書き方を探してみてください．下に例の画像を添付しておきます．</p>
+<p><img src="images/text-image2.png" /><img
+src="images/text-image3.png" /></p>
+</section>
+<section id="使用テキストの変更" class="level3">
+<h3>6.2 使用テキストの変更</h3>
+<p>ここでは，使用テキストの情報を記述します．下記の指示に従って記述してください．</p>
+<ul>
+<li><p>author_name:「著者の名前」</p></li>
+<li><p>book_title:「作品名」</p></li>
+<li><p>book_excerpt:「使用テキストの名前」</p></li>
+<li><p>published:「初出」</p></li>
+</ul>
+<p>また，これらの例の画像を下記に添付しておきます．</p>
+<p><img src="images/text-image4.png" /><img
+src="images/text-image5.png" /></p>
+</section>
+<section id="著者の紹介" class="level3">
+<h3>6.3 著者の紹介</h3>
+<p>ここでは，著者の紹介について記述します．</p>
+<ul>
+<li>author_bio:「ここに著者の説明を書いてください．」</li>
+</ul>
+<p>下記に例の画像を添付しておきます．</p>
+<p><img src="images/text-image6.png" /><img
+src="images/text-image7.png" /></p>
+</section>
+<section id="画像の変更" class="level3">
+<h3>6.4 画像の変更</h3>
+<p>表紙の背景画像と使用テキストの本の画像，著者の紹介のアイコン画像を自分の使用したい画像に変更することができます．「images」というフォルダの中に決められた名前の画像を入れておくことで表示することができます．今回は２つのパターンでやり方を紹介します．</p>
+<p>１，画像ファイルの名前を指定の名前に合わす方法です．指定のファイル名は，background.jpg（表紙の背景画像），book.jpg(使用テキストの本の画像)，author.jpg（著者の紹介のアイコン画像）としてください．拡張子も間違えないようにしてください．</p>
+<p>２，もう一つのやり方は，画像のファイル名に合わしてマークダウンの方を変更するやり方です．「images/」の後に自分の用意した画像ファイルのファイル名を記入してください．拡張子も間違えないように記述してください．</p>
+</section>
+</section>
+<section id="page2-4の作成" class="level2">
+<h2>7. page2-4の作成</h2>
+<p>page2-4ではそれぞれpage２には作品紹介/引用と説明/地図，page３には自由研究，page４には考察と参考文献を記述してください．それぞれのpageの記述を終えたら，名前をつけて保存からそれぞれのpage名に変えて保存してください．保存場所は同じフォルダにしてください．ここではマークダウンでの詳しい書き方について解説していきます．</p>
+<section id="見出し" class="level3">
+<h3>7.1 見出し</h3>
+<p>見出しは「##」をつけ半角スペース開けてから書くと中央ラインに沿った題目の見出しができます．この後，例の画像を添付します．</p>
+</section>
+<section id="本文" class="level3">
+<h3>7.2 本文</h3>
+<p>本文は見出しの後に何の記号もつけずにそのまま書くことで表示することができます．これら二つの事柄の行った例を下記に添付します．</p>
+<p><img src="images/text-image8.png" /><img
+src="images/text-image9.png" /></p>
+<p>※３，の項目は半角で記述しました．半角で記述すると横向きになるので注意してください．</p>
+</section>
+<section id="箇条書き" class="level3">
+<h3>7.2 箇条書き</h3>
+<p>箇条書きにしたいときに必要な文を下記に示します．「箇条書き１．２」のところに書きたい文を書いてください．</p>
+<pre><code>- 箇条書き１
+- 箇条書き２</code></pre>
+</section>
+<section id="画像の挿入" class="level3">
+<h3>7.3 画像の挿入</h3>
+<p>画像を挿入したい場合に必要な文を下記に示します．この文は前の文から必ず１行空行を入れてから記入してください．画像は必ずimagesフォルダにしれておいてください．</p>
+<pre><code>![](images/〜)</code></pre>
+<p>「〜」に表示したい画像の名前を記入してください．また，この文を連続行で記述した場合スライダー形式で表示されます．</p>
+</section>
+<section id="googlemapの挿入" class="level3">
+<h3>7.4 GoogleMapの挿入</h3>
+<p>１，Google Map を開いて自分の表示したい場所を検索する．</p>
+<p>２，「共有」→「地図を埋め込む」→「HTML をコピー」</p>
+<p>３，Markdown内にペーストしてください．また，前後に空行を入れてください．</p>
+</section>
+<section id="urlの記述" class="level3">
+<h3>7.5 URLの記述</h3>
+<pre><code>[Google 公式サイト](https://www.google.com)</code></pre>
+<p>上記は例えで，[]の中にそのサイトの名前を書き，その後の（）ないにリンクを記述することで，名前を踏むことでサイトに飛ぶようにできます．</p>
+</section>
+<section id="youtubeの挿入" class="level3">
+<h3>7.6 Youtubeの挿入</h3>
+<p>自由研究でYoutube動画を作成した場合は，下記の文を記述し，Youtube共有リンク（https~）を自分のものに変更してください．</p>
+<pre><code>[![youtubeリンク](images/youtube-icon.png)](https://www.youtube.com/)</code></pre>
+</section>
+</section>
+<section id="htmlの作成" class="level2">
+<h2>8 Htmlの作成</h2>
+<p>新しく生成するときも．上書き保存したい場合も同じ手段で行います．作成されたHtmlをブラウザで開くことで閲覧できます．</p>
+<section id="windowsの場合" class="level3">
+<h3>8.1 Windowsの場合</h3>
+<p>make_html.batとういうファイルをダブルクリックするだけで．作成したMarkdown（.md）から同じ名前のHtml（.html）が作成されます．</p>
+</section>
+<section id="macosの場合" class="level3">
+<h3>8.2 macOSの場合</h3>
+<p>１度だけ，ターミナルで下記のコマンドを入力して実行し．コマンドファイルに権限を与えます．</p>
+<pre><code>chmod +x run_pandoc.command</code></pre>
+<p>その後は，run_pandoc.commandというファイルをダブルクリックで大丈夫です．</p>
+</section>
+<section id="最後に" class="level3">
+<h3>9 最後に</h3>
+<p>今回は卒業研究としてこのプロジェクトに取り組んできました．まだまだ至らないところが多々ありますが，よろしければ付随のアンケートにてご意見を寄せていただきますと幸いです．</p>
+</section>
+</section>
+</main>
+
+<footer class="main-footer">
+  <p>© 2025 オンライン教材</p>
+</footer>
+
+<div id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+</body>
+<script>
+  // スクロールでヘッダー表示／非表示
+let lastScroll = 0;
+const header = document.querySelector('.main-header');
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current > lastScroll) {
+    // ▼ 下方向スクロール → ヘッダー隠す
+    header.classList.add('header-hidden');
+  } else {
+    // ▲ 上方向スクロール → ヘッダー表示
+    header.classList.remove('header-hidden');
+  }
+
+  lastScroll = current;
+});
+
+// すべての <pre><code> を探して、コピー枠を付ける
+document.addEventListener("DOMContentLoaded", () => {
+  const codeBlocks = document.querySelectorAll("pre code");
+
+  codeBlocks.forEach((block) => {
+    // ラッパーを作成
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-block";
+
+    // 親 <pre> を wrapper に移動
+    const pre = block.parentNode;
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    // コピー ボタンを追加
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "copy-btn";
+    copyBtn.innerText = "コピー";
+
+    wrapper.appendChild(copyBtn);
+
+    // コピー機能
+    copyBtn.addEventListener("click", async () => {
+      const text = block.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.innerText = "コピー完了！";
+        setTimeout(() => copyBtn.innerText = "コピー", 1500);
+      } catch (err) {
+        console.error("コピー失敗:", err);
+      }
+    });
+  });
+});
+// ===== ライトボックス機能 =====
+
+// ライトボックス要素
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+// Markdown 内のすべての img を取得
+const imgs = document.querySelectorAll('img');
+
+imgs.forEach(img => {
+  img.style.cursor = 'zoom-in';
+
+  img.addEventListener('click', () => {
+    // デモ画像は拡大しない
+    if (img.src.includes("demo.jpg")) return;
+
+    lightbox.style.display = 'flex';
+    lightboxImg.src = img.src;
+  });
+});
+
+// ライトボックスをクリックすると閉じる
+lightbox.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
+</script>
+
+</html>

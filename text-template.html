@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$</title>
+<link rel="stylesheet" href="text-style.css">
+</head>
+
+<body>
+<button class="menu-toggle floating-menu"
+        id="menuToggle"
+        aria-label="メニュー"
+        aria-expanded="false"
+        aria-controls="menuPanel">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+<header class="main-header">
+  <div class="header-inner">
+    <h1 class="site-title">$title_a$</h1>
+</header>
+
+<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-head">
+    <div class="menu-title">章メニュー</div>
+    
+  </div>
+  <ul id="menuList"></ul>
+</nav>
+<!-- 背景クリックで閉じる用 -->
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+
+<main class="container">
+$body$
+</main>
+
+
+<div id="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+</body>
+
+<script src="text.js"></script>
+</html>
